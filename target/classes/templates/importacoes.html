@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Importações</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Gerenciador de Importações</h1>
+
+    <!-- Formulário de Cadastro / Edição -->
+    <form th:action="@{/salvar}" th:object="${importacao}" method="post" class="form-importacao">
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text" th:field="*{descricao}" placeholder="Descrição do Produto" required>
+        <input type="text" th:field="*{origem}" placeholder="País de Origem" required>
+
+        <select th:field="*{status}" required>
+            <option value="">Selecione o Status</option>
+            <option value="PENDENTE" th:selected="${importacao.status == 'PENDENTE'}">PENDENTE</option>
+            <option value="EM ANDAMENTO" th:selected="${importacao.status == 'EM ANDAMENTO'}">EM ANDAMENTO</option>
+            <option value="FINALIZADO" th:selected="${importacao.status == 'FINALIZADO'}">FINALIZADO</option>
+        </select>
+
+        <button type="submit" class="btn">Salvar</button>
+    </form>
+
+    <!-- Tabela de Importações -->
+    <table class="tabela-importacoes">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descrição</th>
+            <th>País de Origem</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="importacao : ${importacoes}">
+            <td th:text="${importacao.id}"></td>
+            <td th:text="${importacao.descricao}"></td>
+            <td th:text="${importacao.origem}"></td>
+            <td th:text="${importacao.status}"></td>
+            <td>
+                <a th:href="@{/editar/{id}(id=${importacao.id})}" class="btn-editar">Editar</a>
+                <a th:href="@{/deletar/{id}(id=${importacao.id})}" class="btn-excluir">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
